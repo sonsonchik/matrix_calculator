@@ -43,13 +43,29 @@ int main() {
         Matrix C = matrix_from_array(arr, 2, 3);
         print_matrix(C);
         
-        // Освобождение памяти
+        // Демонстрация нормализации (ПЕРЕМЕЩЕНО ВНУТРЬ MAIN)
+        std::cout << "\n6. Testing matrix normalization:" << std::endl;
+        Matrix E = create_matrix(3, 2);
+        E.data[0][0] = 10; E.data[0][1] = 20;
+        E.data[1][0] = 30; E.data[1][1] = 40;
+        E.data[2][0] = 50; E.data[2][1] = 60;
+
+        std::cout << "Original matrix:" << std::endl;
+        print_matrix(E);
+
+        Matrix normalized = matrix_normalize(E);
+        std::cout << "Normalized matrix (0-1 range):" << std::endl;
+        print_matrix(normalized);
+
+        // Освобождение памяти (ВСЕ free_matrix ДОЛЖНЫ БЫТЬ ЗДЕСЬ)
         free_matrix(A);
         free_matrix(B);
         free_matrix(sum);
         free_matrix(product);
         free_matrix(transpose_A);
         free_matrix(C);
+        free_matrix(E);
+        free_matrix(normalized);
         
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << std::endl;
@@ -59,19 +75,4 @@ int main() {
     std::cout << "\nProgram completed successfully!" << std::endl;
     return 0;
 }
-// Добавьте в main() демонстрацию нормализации
-std::cout << "\n5. Testing matrix normalization:" << std::endl;
-Matrix E = create_matrix(3, 2);
-E.data[0][0] = 10; E.data[0][1] = 20;
-E.data[1][0] = 30; E.data[1][1] = 40;
-E.data[2][0] = 50; E.data[2][1] = 60;
-
-std::cout << "Original matrix:" << std::endl;
-print_matrix(E);
-
-Matrix normalized = matrix_normalize(E);
-std::cout << "Normalized matrix (0-1 range):" << std::endl;
-print_matrix(normalized);
-
-free_matrix(E);
-free_matrix(normalized);
+// НИЧЕГО ЗА ЭТИМ КОММЕНТАРИЕМ БЫТЬ НЕ ДОЛЖНО!
